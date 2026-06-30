@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: eka-api
+    metrics_path: /metrics
+    static_configs:
+      # When the API runs on the host (make run). Once the API is containerised
+      # (step 12), add/replace with the in-network target, e.g. "eka-api:8000".
+      - targets: ["host.docker.internal:8000"]
+        labels:
+          service: eka
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

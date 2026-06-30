@@ -1,0 +1,111 @@
+{
+  "title": "Enterprise Knowledge Assistant",
+  "uid": "eka-overview",
+  "tags": ["eka", "rag"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": { "list": [] },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "HTTP request rate (req/s)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(eka_http_requests_total[5m])) by (status)",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "HTTP p95 latency (s)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(eka_http_request_duration_seconds_bucket[5m])) by (le, path))",
+          "legendFormat": "{{path}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Questions / min",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 6, "x": 0, "y": 8 },
+      "targets": [{ "expr": "sum(rate(eka_rag_questions_total[5m])) * 60" }]
+    },
+    {
+      "type": "stat",
+      "title": "LLM cost (USD, total)",
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "currencyUSD" } },
+      "gridPos": { "h": 8, "w": 6, "x": 6, "y": 8 },
+      "targets": [{ "expr": "sum(eka_llm_cost_usd_total)" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Error rate by code (err/s)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(eka_errors_total[5m])) by (code)",
+          "legendFormat": "{{code}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Pipeline p95 latency (s)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(eka_embedding_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "embedding"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(eka_retrieval_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "retrieval"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(eka_llm_request_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "llm"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "LLM tokens (tok/s)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum(rate(eka_llm_tokens_total[5m])) by (kind)",
+          "legendFormat": "{{kind}}"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Process CPU (cores)",
+      "datasource": "Prometheus",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "targets": [{ "expr": "rate(process_cpu_seconds_total[1m])", "legendFormat": "cpu" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Process memory (bytes)",
+      "datasource": "Prometheus",
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "targets": [{ "expr": "process_resident_memory_bytes", "legendFormat": "rss" }]
+    }
+  ]
+}
