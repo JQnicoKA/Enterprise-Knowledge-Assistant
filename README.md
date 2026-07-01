@@ -108,8 +108,8 @@ make hooks       # install pre-commit hooks
 - [x] **Step 7** — RAG pipeline + LLM providers (OpenAI/Anthropic/Ollama/offline) + citations + answer cache
 - [x] **Step 8** — Full API (`/ask`, `/documents`, `/reindex`) + composition root + readiness + API-key auth + rate limiting
 - [x] **Step 9** — Monitoring: Prometheus `/metrics` + metered adapters + Grafana dashboard
-- [ ] **Step 10** — Evaluation (Ragas + DeepEval)
-- [ ] **Step 11** — Frontend (Next.js)
+- [x] **Step 10** — Evaluation: faithfulness/precision/recall/relevancy + latency/cost + JSON/MD/HTML reports
+- [x] **Step 11** — Frontend (Next.js/React/Tailwind/TS): chat, citations, upload, history, admin
 - [ ] **Step 12** — Deployment (Docker, Kubernetes, Helm, CD)
 
 ## 📄 License

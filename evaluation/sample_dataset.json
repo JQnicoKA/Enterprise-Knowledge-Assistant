@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What is the capital of France?",
+    "ground_truth_answer": "Paris is the capital of France.",
+    "top_k": 4,
+    "rerank_top_k": 2
+  },
+  {
+    "question": "Which programming language is described?",
+    "ground_truth_answer": "Python is a high-level programming language.",
+    "top_k": 4,
+    "rerank_top_k": 2
+  }
+]
