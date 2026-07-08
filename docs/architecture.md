@@ -141,3 +141,12 @@ sequenceDiagram
 * **DRY** — shared concerns centralised in `core` and `api.schemas`.
 * **Testability** — the app factory and cached settings make every layer easy to
   instantiate in isolation.
+
+## Deployment
+
+See [`docs/deployment.md`](deployment.md) for topology and the build/release
+flow. In short: multi-stage non-root Docker images (API + frontend), a full
+`docker compose` stack (profiles for `app`/`monitoring`), Kubernetes manifests
+and a parametrised Helm chart under [`deploy/`](../deploy/), and GitHub Actions
+for CI (backend + frontend + `helm lint`) and tagged-release image build/push +
+`helm upgrade`.

@@ -110,7 +110,40 @@ make hooks       # install pre-commit hooks
 - [x] **Step 9** — Monitoring: Prometheus `/metrics` + metered adapters + Grafana dashboard
 - [x] **Step 10** — Evaluation: faithfulness/precision/recall/relevancy + latency/cost + JSON/MD/HTML reports
 - [x] **Step 11** — Frontend (Next.js/React/Tailwind/TS): chat, citations, upload, history, admin
-- [ ] **Step 12** — Deployment (Docker, Kubernetes, Helm, CD)
+- [x] **Step 12** — Deployment: Dockerfiles, Compose, Kubernetes, Helm, CI/CD
+
+## 🚢 Deployment
+
+Everything is containerised. See [`deploy/`](deploy/) and
+[`docs/deployment.md`](docs/deployment.md).
+
+```bash
+make docker-build        # build the API + frontend images
+make stack               # full stack via Docker Compose (API :8000, UI :3000, Grafana :3001)
+
+# Kubernetes via Helm
+helm upgrade --install eka deploy/helm/eka --namespace eka --create-namespace
+```
+
+- **Images:** multi-stage, non-root (`python:3.12-slim`, `node:20-alpine`).
+- **CI/CD:** GitHub Actions — backend (lint/types/tests on PostgreSQL) + frontend
+  (lint/typecheck/build) + `helm lint`; tagged releases build & push images to
+  GHCR and run `helm upgrade`.
+
+## 📚 Documentation
+
+- **[⚙️ Installation & reproduction (SETUP.md)](SETUP.md) — remonter le projet sur une nouvelle machine (Ollama, embeddings, PDF)**
+- **[📖 Guide complet (pédagogique, FR)](GUIDE.md) — pour tout comprendre du projet, des concepts au code**
+- [Architecture](docs/architecture.md) — Clean Architecture, diagrams
+- [Deployment](docs/deployment.md) — topology, build/release flow
+- Per-module READMes: [`infrastructure`](src/eka/infrastructure/README.md),
+  [`loaders`](src/eka/infrastructure/loaders/README.md),
+  [`embeddings`](src/eka/infrastructure/embeddings/README.md),
+  [`vector_store`](src/eka/infrastructure/vector_store/README.md),
+  [`retrieval`](src/eka/infrastructure/retrieval/README.md),
+  [`llm`](src/eka/infrastructure/llm/README.md),
+  [`monitoring`](monitoring/README.md), [`evaluation`](evaluation/README.md),
+  [`frontend`](frontend/README.md), [`deploy`](deploy/README.md)
 
 ## 📄 License
 

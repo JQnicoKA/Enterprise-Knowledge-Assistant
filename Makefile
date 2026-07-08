@@ -63,6 +63,33 @@ up: ## Start the infrastructure (Postgres, Redis, Qdrant)
 down: ## Stop the infrastructure
 	docker compose down
 
+.PHONY: reset
+reset: ## DANGER: wipe all data (Postgres/Qdrant/Redis) and recreate a clean schema
+	docker compose down -v
+	docker compose up -d --wait
+	$(BIN)/alembic upgrade head
+
+.PHONY: stack
+stack: ## Start the full stack (infra + API + frontend + monitoring)
+	docker compose --profile app --profile monitoring up -d --build
+
+.PHONY: stack-down
+stack-down: ## Stop the full stack
+	docker compose --profile app --profile monitoring down
+
+.PHONY: docker-build
+docker-build: ## Build the API and frontend images
+	docker build -t eka-api:local .
+	docker build -t eka-frontend:local ./frontend
+
+.PHONY: monitoring
+monitoring: ## Start Prometheus (:9090) + Grafana (:3001), scraping the host backend
+	docker compose --profile monitoring up -d
+
+.PHONY: monitoring-down
+monitoring-down: ## Stop Prometheus + Grafana
+	docker compose --profile monitoring down
+
 .PHONY: clean
 clean: ## Remove caches and build artefacts
 	rm -rf .pytest_cache .mypy_cache .ruff_cache htmlcov .coverage build dist

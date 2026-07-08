@@ -6,7 +6,7 @@ Concrete implementations of the `DocumentLoader` port. Each loader turns a
 | Loader | Source type(s) | Input | Library |
 |--------|----------------|-------|---------|
 | `MarkdownLoader` | `markdown`, `text` | `data` bytes | stdlib |
-| `PdfLoader` | `pdf` | `data` bytes | `pypdf` |
+| `PdfLoader` | `pdf` | `data` bytes | **PyMuPDF** (`pdf` extra) → fallback `pypdf` |
 | `DocxLoader` | `docx` | `data` bytes | `python-docx` |
 | `WebLoader` | `web` | `uri` | `httpx` + stdlib HTML parser |
 | `GithubLoader` | `github` | `uri` (owner/repo or URL) | `httpx` + `tarfile` |

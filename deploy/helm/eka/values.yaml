@@ -1,0 +1,77 @@
+# Default values for the EKA Helm chart.
+
+nameOverride: ""
+fullnameOverride: ""
+
+api:
+  image:
+    repository: ghcr.io/your-org/eka-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 2
+  webConcurrency: 4
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+
+frontend:
+  image:
+    repository: ghcr.io/your-org/eka-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  replicas: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+migrations:
+  enabled: true
+
+# Non-secret configuration rendered into a ConfigMap.
+config:
+  EKA_ENVIRONMENT: "production"
+  EKA_LOG_JSON: "true"
+  EKA_LOG_LEVEL: "INFO"
+  EKA_API_PREFIX: "/api/v1"
+  EKA_CORS_ORIGINS: '["https://eka.example.com"]'
+  EKA_POSTGRES__HOST: "postgres"
+  EKA_POSTGRES__PORT: "5432"
+  EKA_POSTGRES__DATABASE: "eka"
+  EKA_REDIS__HOST: "redis"
+  EKA_REDIS__PORT: "6379"
+  EKA_QDRANT__HOST: "qdrant"
+  EKA_QDRANT__PORT: "6333"
+  EKA_LLM__PROVIDER: "extractive"
+  EKA_LLM__EMBEDDING_PROVIDER: "hashing"
+
+# Secrets. Set create=false and provide existingSecret to manage them out of band.
+secrets:
+  create: true
+  existingSecret: ""
+  data:
+    EKA_POSTGRES__USER: "eka"
+    EKA_POSTGRES__PASSWORD: "change-me"
+    EKA_REDIS__PASSWORD: ""
+    EKA_QDRANT__API_KEY: ""
+    EKA_LLM__OPENAI_API_KEY: ""
+    EKA_LLM__ANTHROPIC_API_KEY: ""
+    EKA_SECURITY__API_KEYS: "[]"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: eka.example.com
+  annotations: {}

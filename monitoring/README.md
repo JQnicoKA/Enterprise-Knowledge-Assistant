@@ -28,13 +28,31 @@ never import Prometheus.
 ## Run locally
 
 ```bash
-make run            # API on :8000 exposing /metrics
-make up             # also starts Prometheus (:9090) and Grafana (:3001)
+make run            # 1) API on :8000 exposing /metrics (keep it running)
+make monitoring     # 2) start Prometheus (:9090) + Grafana (:3001)
+# ... use the app, then:
+make monitoring-down
 ```
 
-- Prometheus: http://localhost:9090 (scrapes `host.docker.internal:8000/metrics`)
-- Grafana: http://localhost:3001 (admin / admin) — the **Enterprise Knowledge
-  Assistant** dashboard is auto-provisioned under the *EKA* folder.
+- Prometheus: http://localhost:9090 (scrapes `host.docker.internal:8000/metrics`
+  every 15s — the API must be running).
+- Grafana: http://localhost:3001 (**admin / admin**) → **Dashboards → EKA →
+  "Enterprise Knowledge Assistant"**. The dashboard is **auto-provisioned** (no
+  manual import). Ask a few questions in the UI, wait ~15-30s, and the panels fill in.
+
+### Two things to know
+
+- **CPU / Memory panels are empty when the API runs on macOS/Windows.** The
+  `process_*` series come from `prometheus_client`'s default collectors, which
+  only work on **Linux** (i.e. when the API runs in Docker/Kubernetes). Every
+  other panel (HTTP, questions, latency, tokens, cost, errors) works everywhere.
+- **`LLM cost = $0` with local/free providers.** Cost is only recorded for priced
+  models (OpenAI/Anthropic). With **Ollama** or the offline `extractive` provider,
+  cost stays 0 — but the **tokens** panel still populates.
+
+> The most useful panel is **"Pipeline p95 latency"**: it splits embedding vs
+> retrieval vs LLM time, so you can see *where* a slow request spends its time
+> (with Ollama, almost all of it is the LLM).
 
 ## Files
 

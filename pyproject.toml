@@ -43,7 +43,16 @@ dependencies = [
 # Heavy ML dependencies for semantic embeddings (optional; HashingEmbedder works
 # without them). Install with: pip install -e ".[ml]"
 ml = [
-    "sentence-transformers>=3.0,<6.0",
+    # Pinned to a stable, mutually-compatible set. transformers 5.x has an
+    # import-time bug (NameError: name 'nn') and torch 2.2 needs NumPy 1.x.
+    "sentence-transformers>=3.0,<4.0",
+    "transformers>=4.41,<5.0",
+    "numpy>=1.26,<2.0",
+]
+# Higher-quality PDF text extraction (handles glyph-spaced/design PDFs).
+# PyMuPDF is AGPL-3.0 — kept optional; PdfLoader falls back to pypdf without it.
+pdf = [
+    "pymupdf>=1.24,<2.0",
 ]
 # LLM provider SDKs (optional; the offline ExtractiveLLM needs neither).
 openai = [
@@ -129,6 +138,7 @@ module = [
     "docx", "docx.*", "fpdf", "fpdf.*",
     "sentence_transformers", "sentence_transformers.*",
     "openai", "openai.*", "anthropic", "anthropic.*",
+    "pymupdf", "pymupdf.*",
 ]
 ignore_missing_imports = true
 

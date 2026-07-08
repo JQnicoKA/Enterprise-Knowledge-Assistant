@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eka-config
+  namespace: eka
+data:
+  EKA_ENVIRONMENT: "production"
+  EKA_LOG_JSON: "true"
+  EKA_LOG_LEVEL: "INFO"
+  EKA_API_PREFIX: "/api/v1"
+  EKA_CORS_ORIGINS: '["https://eka.example.com"]'
+  EKA_POSTGRES__HOST: "postgres"
+  EKA_POSTGRES__PORT: "5432"
+  EKA_POSTGRES__DATABASE: "eka"
+  EKA_REDIS__HOST: "redis"
+  EKA_REDIS__PORT: "6379"
+  EKA_QDRANT__HOST: "qdrant"
+  EKA_QDRANT__PORT: "6333"
+  EKA_LLM__PROVIDER: "extractive"
+  EKA_LLM__EMBEDDING_PROVIDER: "hashing"

@@ -13,8 +13,13 @@ htmlcov
 .env.*
 !.env.example
 node_modules
+frontend
 data
 storage
 docs
 tests
+evaluation
+monitoring
+deploy
 *.md
+!README.md

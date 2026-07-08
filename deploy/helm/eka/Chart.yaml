@@ -1,0 +1,14 @@
+apiVersion: v2
+name: eka
+description: Enterprise Knowledge Assistant — production RAG platform (API + frontend)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - rag
+  - llm
+  - fastapi
+  - nextjs
+home: https://github.com/your-org/enterprise-knowledge-assistant
+maintainers:
+  - name: Enterprise Knowledge Assistant Team

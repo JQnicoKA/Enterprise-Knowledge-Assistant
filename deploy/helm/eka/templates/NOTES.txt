@@ -1,0 +1,20 @@
+Enterprise Knowledge Assistant deployed as release "{{ .Release.Name }}".
+
+API service:      {{ include "eka.fullname" . }}-api
+Frontend service: {{ include "eka.fullname" . }}-frontend
+
+{{- if .Values.ingress.enabled }}
+
+Open the UI at: http://{{ .Values.ingress.host }}/
+API base URL:   http://{{ .Values.ingress.host }}/api/v1
+{{- else }}
+
+No ingress enabled. Port-forward to reach the services:
+
+  kubectl port-forward svc/{{ include "eka.fullname" . }}-frontend 3000:80
+  kubectl port-forward svc/{{ include "eka.fullname" . }}-api 8000:80
+{{- end }}
+
+Check readiness:
+
+  kubectl get pods -l app.kubernetes.io/instance={{ .Release.Name }}
